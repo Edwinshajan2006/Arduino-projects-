@@ -2,6 +2,12 @@
 
 <div align="center">
 
+<img src="./profile-banner.svg" width="100%" alt="ARDUINO PROJECTS project banner" />
+
+</div>
+
+<div align="center">
+
 ### Experiments, prototypes and builds in electronics
 
 [![Arduino](https://img.shields.io/badge/Platform-Arduino-111827?style=flat-square&logo=arduino&logoColor=white)](https://www.arduino.cc/)
