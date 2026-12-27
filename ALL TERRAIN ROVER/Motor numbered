@@ -1,0 +1,130 @@
+
+/*
+  ALL TERRAIN ROVER
+  Four Motor Test
+  Controller: ESP32
+  Motor Drivers: 2 x BTS7960
+
+  MOTOR NUMBERING:
+
+  M1 = Front Left
+  M2 = Front Right
+  M3 = Rear Left
+  M4 = Rear Right
+
+  LEFT DRIVER:
+  M1 + M3
+
+  RIGHT DRIVER:
+  M2 + M4
+*/
+
+// LEFT BTS7960 PINS
+#define LEFT_RPWM 25
+#define LEFT_LPWM 26
+#define LEFT_REN  27
+#define LEFT_LEN  14
+
+// RIGHT BTS7960 PINS
+#define RIGHT_RPWM 32
+#define RIGHT_LPWM 33
+#define RIGHT_REN  18
+#define RIGHT_LEN  19
+
+#define MOTOR_SPEED 150
+
+void setup() {
+  Serial.begin(115200);
+
+  // Configure left driver
+  pinMode(LEFT_RPWM, OUTPUT);
+  pinMode(LEFT_LPWM, OUTPUT);
+  pinMode(LEFT_REN, OUTPUT);
+  pinMode(LEFT_LEN, OUTPUT);
+
+  // Configure right driver
+  pinMode(RIGHT_RPWM, OUTPUT);
+  pinMode(RIGHT_LPWM, OUTPUT);
+  pinMode(RIGHT_REN, OUTPUT);
+  pinMode(RIGHT_LEN, OUTPUT);
+
+  // Enable both BTS7960 drivers
+  digitalWrite(LEFT_REN, HIGH);
+  digitalWrite(LEFT_LEN, HIGH);
+
+  digitalWrite(RIGHT_REN, HIGH);
+  digitalWrite(RIGHT_LEN, HIGH);
+
+  stopMotors();
+
+  Serial.println("ALL TERRAIN ROVER");
+  Serial.println("M1: Front Left");
+  Serial.println("M2: Front Right");
+  Serial.println("M3: Rear Left");
+  Serial.println("M4: Rear Right");
+}
+
+void loop() {
+
+  // RUN ALL FOUR MOTORS FORWARD
+  Serial.println("All Motors Forward");
+
+  leftForward(MOTOR_SPEED);  
+  rightForward(MOTOR_SPEED);
+
+  delay(3000);
+
+  // STOP ALL MOTORS
+  Serial.println("Stopping Motors");
+  stopMotors();
+
+  delay(2000);
+
+  // RUN ALL FOUR MOTORS BACKWARD
+  Serial.println("All Motors Backward");
+
+  leftBackward(MOTOR_SPEED);
+  rightBackward(MOTOR_SPEED);
+
+  delay(3000);
+
+  // STOP ALL MOTORS
+  stopMotors();
+
+  delay(2000);
+}
+
+// LEFT SIDE:
+// M1 = Front Left
+// M3 = Rear Left
+void leftForward(int speed) {
+  analogWrite(LEFT_RPWM, speed);
+  analogWrite(LEFT_LPWM, 0);
+}
+
+void leftBackward(int speed) {
+  analogWrite(LEFT_RPWM, 0);
+  analogWrite(LEFT_LPWM, speed);
+}
+
+// RIGHT SIDE:
+// M2 = Front Right
+// M4 = Rear Right
+void rightForward(int speed) {
+  analogWrite(RIGHT_RPWM, speed);
+  analogWrite(RIGHT_LPWM, 0);
+}
+
+void rightBackward(int speed) {
+  analogWrite(RIGHT_RPWM, 0);
+  analogWrite(RIGHT_LPWM, speed);
+}
+
+// STOP ALL FOUR MOTORS
+void stopMotors() {
+  analogWrite(LEFT_RPWM, 0);
+  analogWrite(LEFT_LPWM, 0);
+
+  analogWrite(RIGHT_RPWM, 0);
+  analogWrite(RIGHT_LPWM, 0);
+}
