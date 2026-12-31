@@ -333,5 +333,5 @@ void loop() {
     Serial.println("ESP-NOW SEND ERROR");
   }
 
-  delay(50);
+  delay(500);
 }
